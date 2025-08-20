@@ -32,3 +32,5 @@ O processo abrangeu desde a **limpeza inicial** até a **preparação final para
 - 📝 **Documentação completa do processo** para padronização de entregas.  
 
 ---
+
+⚠️ Nota: Os dados utilizados neste projeto são sensíveis e não podem ser disponibilizados.
