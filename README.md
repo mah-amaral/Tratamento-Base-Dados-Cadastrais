@@ -1,36 +1,30 @@
-# 🚀 Projeto 1 – Tratamento e Estruturação de Base de Dados Cadastrais
+# Tratamento de base de dados cadastrais
 
-## 📌 Descrição do Projeto
-Este projeto tem como objetivo o **tratamento, padronização e estruturação de uma base de dados bruta de grande volume**, com foco em dados cadastrais.  
+Notebook com as funções em pandas e expressões regulares que usei para limpar uma base de clientes de grande volume: nomes, telefones, datas de aniversário e registros duplicados.
 
-O processo abrangeu desde a **limpeza inicial** até a **preparação final para uso analítico** por outras equipes, garantindo **consistência, integridade e legibilidade** dos dados.  
+## Contexto
 
----
+A base reunia cadastros de clientes vindos de várias fontes, sem padrão. Havia nomes com números e símbolos, telefones em formatos diferentes, datas de aniversário misturadas com outras anotações e a mesma pessoa cadastrada várias vezes. O objetivo era entregar uma base limpa para uso em BI.
 
-## 🎯 Objetivos Principais
-- Organizar dados brutos de alto volume (Big Data);
-- Garantir consistência e integridade dos registros;
-- Padronizar campos e formatos para integração com sistemas de análise e BI;
-- Automatizar tarefas repetitivas para reduzir esforço manual.
+## O que o notebook faz
 
----
+- **Leitura:** exemplos de leitura em CSV, Excel e Parquet.
+- **Seleção de colunas:** renomeia os campos para um padrão (`nome_cliente`, `telefone_cliente`, `email_cliente`, `data_nascimento_cliente`), remove colunas que não seriam usadas e descarta linhas sem nome ou sem telefone.
+- **Nomes:** remove números e caracteres especiais, junta espaços, separa o primeiro nome e aplica iniciais maiúsculas, mantendo preposições ("da", "de", "dos") em minúsculas.
+- **Telefones:** mantém só os dígitos, acrescenta o +55, formata como `+55 (DDD) 9XXXX-XXXX` e confere o DDD contra a lista de DDDs válidos da Anatel.
+- **Datas:** extrai datas de aniversário de um campo de anotações com uma expressão regular (formatos `dd/mm/aa`, `dd.mm.aaaa`, `dd/mm` e "dd de mês") e padroniza o formato.
+- **Duplicados:** três abordagens, de nome mais telefone e e-mail até uma regra que agrupa por prefixo do nome e mantém o registro mais completo.
+- **Exportação:** grava a base tratada em CSV com codificação compatível com o Excel.
 
-## 🛠️ Tecnologias Utilizadas
-- **Python** (Pandas, Regex)
-- **SQL** (validação e checagem de integridade)
-- **Excel** (análises pontuais e validações)
-- **Git/GitHub** (versionamento e documentação)
+## Tecnologias
 
----
+Python, pandas e expressões regulares (`re`).
 
-## 🔑 Principais Atividades Realizadas
-- 🧹 **Limpeza e padronização** de dados brutos com Python (Pandas, regex) e Excel;  
-- 🔍 **Validação de consistência e integridade** com SQL;  
-- ✂️ **Remoção automatizada de duplicatas e inconsistências** com critérios específicos;  
-- 🤖 **Criação de scripts Python** para automação de tarefas repetitivas;  
-- 📊 **Preparação da base para visualização** em ferramentas de BI;  
-- 📝 **Documentação completa do processo** para padronização de entregas.  
+## Como executar
 
----
+A base original tem dados pessoais de clientes e não está no repositório. O notebook funciona como referência de funções: para usar, troque o caminho em `pd.read_csv("caminho_arquivo/nome_arquivo.csv")` por uma base sua, com as colunas descritas acima, e execute as células que fizerem sentido para ela.
 
-⚠️ Nota: Os dados utilizados neste projeto são sensíveis e não podem ser disponibilizados.
+## Limitações
+
+- O notebook não é um pipeline de ponta a ponta: algumas células são alternativas entre si (por exemplo, as três formas de remover duplicados) e não devem ser executadas todas em sequência.
+- Sem a base original, não há saídas nem exemplos de antes e depois. O próximo passo é gerar uma base fictícia de clientes e mostrar o resultado de cada etapa.
